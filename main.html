@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Logica × HIV Awareness</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="style.css" >
+<script src="pixel-art.js" defer></script>
+<script src="script.js" defer> </script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;800&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+</head>
+<body>
+<canvas id="rain"></canvas>
+<div class="blob b1"></div><div class="blob b2"></div>
+<div id="glow"></div><div id="bar"></div>
+
+<header class="hero">
+  <svg id="logo" viewBox="0 150 656 340" aria-label="Logica logo">
+    <defs>
+      <!-- userSpaceOnUse so straight lines (zero-width boxes) still get a gradient -->
+      <linearGradient id="g" gradientUnits="userSpaceOnUse" x1="60" y1="200" x2="600" y2="440">
+        <stop offset="0" stop-color="#8b3dff"/><stop offset="1" stop-color="#ff4fb8"/>
+      </linearGradient>
+    </defs>
+    <path class="draw" pathLength="1" style="--d:0s;--t:1.8s"   d="M279,442 V208 H68 V442 H268"/>
+    <path class="draw" pathLength="1" style="--d:1.2s;--t:1.6s" d="M268,248 H121 V390 H229 V291 H171 V350 H199"/>
+    <path class="draw" pathLength="1" style="--d:2.2s;--t:.3s"  d="M329,197 V219"/>
+    <path class="draw" pathLength="1" style="--d:2.4s;--t:.9s"  d="M329,240 V442"/>
+    <path class="draw" pathLength="1" style="--d:1s;--t:1.8s"   d="M598,208 H379 V442 H598"/>
+    <path class="draw" pathLength="1" style="--d:2.4s;--t:1.2s" d="M428,405 V248 H564 V405"/>
+    <path class="draw" pathLength="1" style="--d:3.3s;--t:.4s"  d="M440,329 H553"/>
+    <text class="bin" data-bin="01111101000" transform="translate(284 290) rotate(90)"></text>
+    <text class="bin" data-bin="0100101100"  transform="translate(334 290) rotate(90)"></text>
+    <text class="bin" data-bin="01001001"    transform="translate(384 305) rotate(90)"></text>
+  </svg>
+  <h1 id="title" aria-label="Logica x HIV Awareness"></h1>
+  <div class="hint">Scroll<i></i></div>
+</header>
+
+<div class="marquee"><div class="track" id="track"></div></div>
+
+<section>
+  <p class="big" id="intro">Logica joins the fight against HIV. Through knowledge, testing and open conversation, we replace fear with facts and silence with support.</p>
+</section>
+
+<!-- ========== REPLACE everything from "Think you know much..." down to the footer with this ========== -->
+
+<section id="quiz-section">
+  <h2 class="reveal" style="font-size:clamp(30px,5vw,54px)">Think you know HIV? Let's test it out!</h2>
+
+  <div class="quiz-wrap reveal" style="--i:1">
+    <!-- Pip: a pixel-art character drawn on a canvas (see pixel-art.js) -->
+    <div class="pip-row">
+      <div class="pip" id="pip-box">
+        <canvas id="pip" width="40" height="60" role="img" aria-label="Pip, a pixel-art character"></canvas>
+      </div>
+      <p class="bubble" id="bubble">Hi! I'm Pip. Let's see how well you know the facts!</p>
+    </div>
+
+    <div class="quiz-panel">
+      <div class="meter" aria-hidden="true">
+        <span class="px">Safety shield</span>
+        <div class="meter-bar"><div class="meter-fill" id="meter-fill"></div></div>
+      </div>
+      <div id="quiz" aria-live="polite"></div>
+    </div>
+  </div>
+</section>
+
+<section id="facts">
+  <h2 class="reveal" style="font-size:clamp(30px,5vw,54px)">Myths vs. facts</h2>
+  <p class="lead reveal" style="--i:1">Every card links to the article it comes from. Click the source to read more.</p>
+
+  <!-- numbers from WHO -->
+  <div class="stats reveal" style="--i:1">
+    <div class="stat"><b class="count" data-to="41.0" data-dec="1" data-suffix=" M">0</b><span class="px">people living with HIV, 2025</span></div>
+    <div class="stat"><b class="count" data-to="32.1" data-dec="1" data-suffix=" M">0</b><span class="px">on treatment, end of 2025</span></div>
+    <div class="stat"><b class="count" data-to="78" data-suffix="%">0</b><span class="px">of them receive ART</span></div>
+    <div class="stat"><b class="count" data-to="13" data-suffix="%">0</b><span class="px">still undiagnosed</span></div>
+  </div>
+  <p class="src-line reveal">Source: <a href="https://www.who.int/features/factfiles/hiv/en/" target="_blank" rel="noopener">WHO HIV fact file</a></p>
+
+  <div class="grid">
+    <article class="card fact reveal" style="--i:0">
+      <canvas class="pix" data-icon="heart" width="16" height="16"></canvas>
+      <p class="myth"><i>MYTH</i><s>You can get HIV from a hug, a handshake or a shared glass.</s></p>
+      <p class="truth"><i>FACT</i>HIV is not spread by hugging, shaking hands, sharing dishes, glasses or toilets, or by closed-mouth kissing.</p>
+      <a class="src" href="https://www.hiv.gov/hiv-basics/overview/about-hiv-and-aids/how-is-hiv-transmitted" target="_blank" rel="noopener">HIV.gov</a>
+    </article>
+
+    <article class="card fact reveal" style="--i:1">
+      <canvas class="pix" data-icon="mosquito" width="16" height="16"></canvas>
+      <p class="myth"><i>MYTH</i><s>Mosquitoes can pass HIV from person to person.</s></p>
+      <p class="truth"><i>FACT</i>HIV is not spread by mosquitoes, ticks or other insects.</p>
+      <a class="src" href="https://www.hiv.gov/hiv-basics/overview/about-hiv-and-aids/how-is-hiv-transmitted" target="_blank" rel="noopener">HIV.gov</a>
+    </article>
+
+    <article class="card fact reveal" style="--i:2">
+      <canvas class="pix" data-icon="virus" width="16" height="16"></canvas>
+      <p class="myth"><i>MYTH</i><s>HIV and AIDS are the same thing.</s></p>
+      <p class="truth"><i>FACT</i>HIV is the virus. AIDS is the most advanced stage of infection, and untreated HIV can progress to it, often after many years.</p>
+      <a class="src" href="https://www.who.int/news-room/fact-sheets/detail/hiv-aids" target="_blank" rel="noopener">WHO</a>
+    </article>
+
+    <article class="card fact reveal" style="--i:0">
+      <canvas class="pix" data-icon="drop" width="16" height="16"></canvas>
+      <p class="myth"><i>MYTH</i><s>You can tell if someone has HIV by looking at them.</s></p>
+      <p class="truth"><i>FACT</i>Only testing can show it. HIV self-tests exist, and a positive result must be confirmed by a trained health worker.</p>
+      <a class="src" href="https://www.who.int/news-room/fact-sheets/detail/hiv-aids" target="_blank" rel="noopener">WHO</a>
+    </article>
+
+    <article class="card fact reveal" style="--i:1">
+      <canvas class="pix" data-icon="pill" width="16" height="16"></canvas>
+      <p class="myth"><i>MYTH</i><s>HIV means a short, sick life.</s></p>
+      <p class="truth"><i>FACT</i>With prevention, diagnosis, treatment and care, HIV is a manageable chronic condition and people can live long, healthy lives.</p>
+      <a class="src" href="https://www.who.int/news-room/fact-sheets/detail/hiv-aids" target="_blank" rel="noopener">WHO</a>
+    </article>
+
+    <article class="card fact reveal" style="--i:2">
+      <canvas class="pix" data-icon="shield" width="16" height="16"></canvas>
+      <p class="myth"><i>MYTH</i><s>People with HIV always pass it on.</s></p>
+      <p class="truth"><i>FACT</i>People on antiretroviral therapy (ART) with an undetectable viral load will not pass HIV to their sexual partners. This is called U=U.</p>
+      <a class="src" href="https://www.who.int/news-room/fact-sheets/detail/hiv-aids" target="_blank" rel="noopener">WHO</a>
+    </article>
+
+    <article class="card fact reveal" style="--i:0">
+      <canvas class="pix" data-icon="clock" width="16" height="16"></canvas>
+      <p class="myth"><i>MYTH</i><s>After a possible exposure, it is too late to do anything.</s></p>
+      <p class="truth"><i>FACT</i>PEP is a short course of HIV medicine that can prevent infection, but it must be started within 72 hours. Ask a health professional right away.</p>
+      <a class="src" href="https://hivinfo.nih.gov/understanding-hiv/fact-sheets/basics-hiv-prevention" target="_blank" rel="noopener">NIH HIVinfo</a>
+    </article>
+
+    <article class="card fact reveal" style="--i:1">
+      <canvas class="pix" data-icon="friends" width="16" height="16"></canvas>
+      <p class="myth"><i>MYTH</i><s>Staying away from people with HIV keeps everyone safe.</s></p>
+      <p class="truth"><i>FACT</i>Stigma and discrimination put lives at risk: they keep people from testing and treatment. HIV is a health condition, not a moral failing.</p>
+      <a class="src" href="https://www.unaids.org/en/2026-zero-discrimination-day" target="_blank" rel="noopener">UNAIDS</a>
+    </article>
+  </div>
+
+  <div class="sources reveal">
+    <h3><canvas class="pix sm" data-icon="doc" width="16" height="16"></canvas> Read more</h3>
+    <ul>
+      <li><a href="https://www.who.int/news-room/fact-sheets/detail/hiv-aids" target="_blank" rel="noopener">WHO: HIV and AIDS fact sheet</a></li>
+      <li><a href="https://www.hiv.gov/hiv-basics/overview/about-hiv-and-aids/how-is-hiv-transmitted" target="_blank" rel="noopener">HIV.gov: How is HIV transmitted?</a></li>
+      <li><a href="https://hivinfo.nih.gov/understanding-hiv/fact-sheets/basics-hiv-prevention" target="_blank" rel="noopener">NIH HIVinfo: The basics of HIV prevention</a></li>
+      <li><a href="https://www.unaids.org/en/2026-zero-discrimination-day" target="_blank" rel="noopener">UNAIDS: Zero Discrimination Day</a></li>
+    </ul>
+  </div>
+  <p class="note reveal">This page is for general information, not medical advice. For personal questions or a test, talk to a doctor or a local testing centre.</p>
+</section>
+
+<footer>Logica × HIV Awareness</footer>
