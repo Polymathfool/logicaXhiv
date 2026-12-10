@@ -232,3 +232,35 @@ canvas.pix.sm { width:32px; height:32px; display:inline-block; vertical-align:mi
   .bubble::before { left:50%; bottom:-9px; margin-left:-8px; transform:rotate(-45deg); }
   .quiz-panel { padding:26px 18px; }
 }
+/* ===== BUTTONS (self-contained) ===== */
+#quiz .btn, .btn {
+  display: inline-block;
+  margin-top: 18px;
+  padding: 16px 38px;
+  border: 0;
+  border-radius: 60px;
+  font: 500 16px Inter, sans-serif;
+  letter-spacing: .06em;
+  color: #fff;
+  text-decoration: none;
+  cursor: pointer;
+  background: linear-gradient(90deg, #8b3dff, #ff4fb8);
+  position: relative;
+  overflow: hidden;
+  transition: transform .3s, box-shadow .3s;
+}
+#quiz .btn:hover  { transform: translateY(-4px) scale(1.04); box-shadow: 0 14px 40px #b13dff66; }
+#quiz .btn:active { transform: translateY(0) scale(.98); }
+#quiz .btn:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+
+/* the "Read the facts" button: outline style */
+#quiz .btn.ghost { background: transparent; border: 1px solid #b98cff88; }
+
+/* shine that sweeps across on hover */
+#quiz .btn::after {
+  content: ""; position: absolute; top: 0; left: -80%;
+  width: 50%; height: 100%;
+  background: linear-gradient(100deg, transparent, #ffffff66, transparent);
+  transform: skewX(-20deg);
+}
+#quiz .btn:hover::after { left: 130%; transition: left .8s; }
