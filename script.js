@@ -2,7 +2,7 @@
   const $ = s => document.querySelector(s);
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  /* 1. Title: one <span> per letter */
+
   [...'LOGICA × HIV AWARENESS'].forEach((c, i) => {
     const s = document.createElement('span');
     s.textContent = c; s.style.setProperty('--i', i);
@@ -10,12 +10,12 @@
     $('#title').appendChild(s);
   });
 
-  /* 2. Binary typing + replay */
+
   const svg = $('#logo');
   function play() {
     document.body.classList.remove('go'); svg.classList.remove('done');
     svg.querySelectorAll('.bin').forEach(t => t.textContent = '');
-    void document.body.offsetWidth;                  // restart trick
+    void document.body.offsetWidth;             
     document.body.classList.add('go');
     svg.querySelectorAll('.bin').forEach(t => [...t.dataset.bin].forEach((b, i) =>
       setTimeout(() => t.textContent += b, 3300 + i * 70)));
@@ -23,22 +23,22 @@
   }
   svg.addEventListener('click', play); play();
 
-  /* 3. Marquee: duplicate the words so the loop is seamless */
+ 
   const words = 'KNOW • TEST • PROTECT • SUPPORT • ';
   $('#track').innerHTML = `<span>${words.repeat(3)}</span><span>${words.repeat(3)}</span>`;
 
-  /* 4. Word-by-word text */
+ 
   const intro = $('#intro');
   intro.innerHTML = intro.textContent.split(' ').map((w, i) => `<span class="w" style="--i:${i}">${w}&nbsp;</span>`).join('');
 
-  /* 5. Scroll reveal: fade + shift up, replays when you scroll back */
+
   const io = new IntersectionObserver(es => es.forEach(e => {
     if (e.isIntersecting) e.target.classList.add('in');
     else if (e.boundingClientRect.top > 0) e.target.classList.remove('in');   // left via the bottom
   }), { threshold: .2 });
   document.querySelectorAll('.reveal, .big').forEach(el => io.observe(el));
 
-  /* 6. Progress bar */
+ 
   addEventListener('scroll', () => {
     const h = document.documentElement;
     $('#bar').style.transform = `scaleX(${h.scrollTop / (h.scrollHeight - h.clientHeight)})`;
@@ -82,7 +82,6 @@
     });
   }, 70);
 
- /* ===== HIV QUIZ + COUNTERS (paste at the END of script.js; needs pixel-art.js loaded first) ===== */
 const SRC = {
   who:    { name: 'WHO',         url: 'https://www.who.int/news-room/fact-sheets/detail/hiv-aids' },
   hivgov: { name: 'HIV.gov',     url: 'https://www.hiv.gov/hiv-basics/overview/about-hiv-and-aids/how-is-hiv-transmitted' },
@@ -117,7 +116,7 @@ const QUESTIONS = [
     options: ['Yes, to stay safe', 'No, it is stigma, not safety'], answer: 1,
     why: 'Stigma and discrimination keep people away from testing and treatment. HIV is a health condition, not a moral failing.', src: SRC.unaids }
 ];
-const SAFE_SCORE = 6;                                   // this many right = "Safe"
+const SAFE_SCORE = 6;                               
 const CHEERS = ['Yes! You nailed it!', 'Correct! I feel safer already!', 'Smart one!', 'Right again!'];
 const OOPS   = ['Oops, a myth got me...', 'Not quite, but now you know!', 'Good to learn this one!'];
 const THINK  = ['Hmm, what do you think?', 'Take your time!', 'You can do this!'];
@@ -126,10 +125,10 @@ const quizEl = $('#quiz'), pipBox = $('#pip-box'), bubble = $('#bubble'), meterF
 let current = 0, score = 0, locked = false, missed = [], mood = 'happy';
 const pick = list => list[Math.floor(Math.random() * list.length)];
 
-/* ---- Pip ---- */
+
 function setMood(m, say) { mood = m; drawPip(m); if (say) bubble.textContent = say; }
 function react(cls) { pipBox.classList.remove('jump', 'shake'); void pipBox.offsetWidth; pipBox.classList.add(cls); }
-pipBox.addEventListener('animationend', e => {          // let the idle bob resume
+pipBox.addEventListener('animationend', e => {      
   if (e.animationName !== 'bob') pipBox.classList.remove('jump', 'shake');
 });
 (function blinkLoop() {                                 // blink every few seconds
@@ -138,7 +137,6 @@ pipBox.addEventListener('animationend', e => {          // let the idle bob resu
   }, 2500 + Math.random() * 3000);
 })();
 
-/* ---- helpers ---- */
 function setMeter() { meterFill.style.width = (score / QUESTIONS.length * 100) + '%'; }
 function paint(html) {
   quizEl.innerHTML = html;
@@ -146,7 +144,7 @@ function paint(html) {
 }
 const srcLink = s => `<a class="src" href="${s.url}" target="_blank" rel="noopener">${s.name}</a>`;
 
-/* ---- screens ---- */
+
 function showStart() {
   current = 0; score = 0; missed = []; setMeter();
   setMood('happy', "Hi! I'm Pip. Answer " + QUESTIONS.length + " questions and let's see how well you know the facts!");
@@ -208,7 +206,7 @@ function confetti() {                                   // square pixels, to mat
   }
 }
 
-/* one listener handles every button in the quiz (event delegation) */
+
 quizEl.addEventListener('click', e => {
   const t = e.target.closest('[data-opt], [data-act]');
   if (!t) return;
@@ -218,7 +216,7 @@ quizEl.addEventListener('click', e => {
 });
 showStart();
 
-/* ---- numbers that count up when they appear ---- */
+
 function countUp(el) {
   const to = +el.dataset.to, dec = +(el.dataset.dec || 0), suffix = el.dataset.suffix || '';
   if (reduce) { el.textContent = to.toFixed(dec) + suffix; return; }
