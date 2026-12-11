@@ -117,7 +117,7 @@ const QUESTIONS = [
     why: 'Stigma and discrimination keep people away from testing and treatment. HIV is a health condition, not a moral failing.', src: SRC.unaids }
 ];
 const SAFE_SCORE = 6;                               
-const CHEERS = ['Yes! You nailed it!', 'Correct! I feel safer already!', 'Smart one!', 'Right again!'];
+const CHEERS = ['Yes! You got it!', 'Correct! I feel safer already!', 'haha ,Smart one!', 'Right again!'];
 const OOPS   = ['Oops, a myth got me...', 'Not quite, but now you know!', 'Good to learn this one!'];
 const THINK  = ['Hmm, what do you think?', 'Take your time!', 'You can do this!'];
 
