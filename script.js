@@ -147,7 +147,7 @@ const srcLink = s => `<a class="src" href="${s.url}" target="_blank" rel="noopen
 
 function showStart() {
   current = 0; score = 0; missed = []; setMeter();
-  setMood('happy', "Hi! I'm Pip. Answer " + QUESTIONS.length + " questions and let's see how well you know the facts!");
+  setMood('happy', "Hi! I'm Clyde Answer " + QUESTIONS.length + " questions and let's see how well you know the facts!");
   paint(`<div class="steps px">HIV awareness quiz</div>
          <h3>Ready to test your knowledge?</h3>
          <p class="muted">${QUESTIONS.length} quick questions. Every answer comes with a fact and a link to its source.</p>
